@@ -5,58 +5,126 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SABRE NIGER 🇳🇪</title>
+
 <style>
-body{margin:0;background:#101820;color:white;font-family:Arial;text-align:center}
-header{background:#08783e;padding:25px;border-bottom:4px solid gold}
-h1{font-size:30px}
-nav{display:flex;flex-wrap:wrap;background:#24343c}
-button{padding:14px;border:0;background:#d9a526;color:#111;font-weight:bold}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101820;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{
+ background:#08783e;
+ padding:30px 12px;
+ border-bottom:5px solid #e5ae24;
+}
+h1{font-size:30px;margin:10px}
+header p{font-size:17px}
+nav{
+ display:flex;
+ overflow-x:auto;
+ background:#24343c;
+ white-space:nowrap;
+}
+nav button{
+ flex:0 0 auto;
+ padding:17px 20px;
+ border:0;
+ background:#dda928;
+ color:#111;
+ font-weight:bold;
+ font-size:15px;
+}
+nav button:active{background:white}
 main{padding:15px}
-.card{background:#24343c;padding:20px;margin:15px 0;border-radius:12px}
-h2{color:gold}
 section{display:none}
 #accueil{display:block}
-input{padding:12px;width:90%;margin:8px}
+.card{
+ background:#24343c;
+ padding:22px 15px;
+ margin:15px 0;
+ border-radius:15px;
+}
+h2{color:#ffcf27}
+input{
+ width:95%;
+ padding:13px;
+ margin:8px;
+ border-radius:7px;
+ border:0;
+}
+.action{
+ display:block;
+ background:#08783e;
+ color:white;
+ text-decoration:none;
+ padding:15px;
+ margin:12px 0;
+ border-radius:9px;
+ font-weight:bold;
+}
+.orange{background:#dfaa24;color:#111}
+iframe{
+ width:100%;
+ height:230px;
+ border:0;
+ border-radius:10px;
+ background:#111;
+}
+footer{padding:25px}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>🇳🇪 SABRE NIGER ⚔️</h1>
 <p>La fierté de la lutte traditionnelle nigérienne</p>
 </header>
+
 <nav>
 <button onclick="page('accueil')">Accueil</button>
 <button onclick="page('resultats')">Résultats</button>
 <button onclick="page('lutteurs')">Lutteurs</button>
 <button onclick="page('regions')">Régions</button>
 <button onclick="page('calendrier')">Calendrier</button>
+<button onclick="page('television')">📺 TV DIRECT</button>
 </nav>
+
 <main>
+
 <section id="accueil">
 <div class="card">
 <h2>Bienvenue sur SABRE NIGER</h2>
 <p>Retrouvez les actualités du Sabre national, les champions, les résultats et les compétitions.</p>
+<a class="action" onclick="page('television')">📺 REGARDER LA TÉLÉVISION</a>
 </div>
+
 <div class="card">
 <h2>🏆 Notre patrimoine</h2>
 <p>Force • Courage • Tradition • Honneur</p>
 </div>
 </section>
+
 <section id="resultats">
 <div class="card">
 <h2>🏆 Résultats officiels</h2>
 <p>Les résultats seront publiés après confirmation officielle.</p>
 </div>
 </section>
+
 <section id="lutteurs">
 <div class="card">
 <h2>🤼 Les lutteurs</h2>
 <input id="nom" placeholder="Nom du lutteur">
 <input id="region" placeholder="Région">
-<button onclick="ajouter()">Ajouter</button>
+<button onclick="ajouter()">Ajouter un lutteur</button>
 <div id="liste"></div>
 </div>
 </section>
+
 <section id="regions">
 <div class="card">
 <h2>📍 Régions du Niger</h2>
@@ -64,33 +132,114 @@ input{padding:12px;width:90%;margin:8px}
 <p>Niamey • Tahoua • Tillabéri • Zinder</p>
 </div>
 </section>
+
 <section id="calendrier">
 <div class="card">
 <h2>📅 Calendrier</h2>
 <p>Les dates officielles des compétitions seront publiées ici.</p>
 </div>
+
 <div class="card">
 <h2>📺 Retransmissions</h2>
-<p>Liens officiels à ajouter.</p>
+<p>Retrouvez les directs et les vidéos officielles.</p>
+<a class="action" onclick="page('television')">Voir les chaînes TV</a>
 </div>
 </section>
+
+<section id="television">
+
+<div class="card">
+<h2>📺 SABRE NIGER TV</h2>
+<p>Bienvenue dans votre espace télévision !</p>
+<p>Regardez les chaînes officielles du Niger.</p>
+</div>
+
+<div class="card">
+<h2>🇳🇪 TÉLÉ SAHEL</h2>
+<p>Chaîne nationale en direct</p>
+<a class="action orange"
+href="https://rtn.ne/direct.php?chaine=telesahel"
+target="_blank">
+▶ REGARDER TÉLÉ SAHEL
+</a>
+</div>
+
+<div class="card">
+<h2>📡 TAL TV</h2>
+<p>Regardez TAL TV en direct.</p>
+<a class="action"
+href="https://rtn.ne/direct.php?chaine=taltv"
+target="_blank">
+▶ REGARDER TAL TV
+</a>
+</div>
+
+<div class="card">
+<h2>🤼 SABRE NATIONAL</h2>
+<p>Retrouvez les combats, les champions et les retransmissions.</p>
+<a class="action orange"
+href="https://www.youtube.com/@RTN-Niger"
+target="_blank">
+▶ VOIR LES COMBATS
+</a>
+</div>
+
+<div class="card">
+<h2>📻 VOIX DU SAHEL</h2>
+<p>Écoutez la radio nationale.</p>
+<a class="action"
+href="https://rtn.ne/ecouter.php"
+target="_blank">
+▶ ÉCOUTER EN DIRECT
+</a>
+</div>
+
+<div class="card">
+<h2>📅 PROGRAMME TV</h2>
+<p>Consultez les programmes et les actualités de la RTN.</p>
+<a class="action"
+href="https://rtn.ne/"
+target="_blank">
+CONSULTER LE PROGRAMME
+</a>
+</div>
+
+</section>
+
 </main>
-<footer>🇳🇪 SABRE NIGER © 2026</footer>
+
+<footer>
+🇳🇪 SABRE NIGER © 2026
+<p>Force • Courage • Tradition</p>
+</footer>
+
 <script>
 function page(id){
-document.querySelectorAll('main section').forEach(s=>s.style.display='none');
-document.getElementById(id).style.display='block';
+ document.querySelectorAll('main section')
+ .forEach(s=>s.style.display='none');
+
+ document.getElementById(id).style.display='block';
+ window.scrollTo(0,0);
 }
+
 function ajouter(){
-let n=document.getElementById('nom').value.trim();
-let r=document.getElementById('region').value.trim();
-if(!n||!r){alert('Remplissez les deux champs');return;}
-let p=document.createElement('p');
-p.textContent=n+' - '+r;
-document.getElementById('liste').appendChild(p);
-document.getElementById('nom').value='';
-document.getElementById('region').value='';
+ let n=document.getElementById('nom').value.trim();
+ let r=document.getElementById('region').value.trim();
+
+ if(!n||!r){
+  alert('Remplissez les deux champs');
+  return;
+ }
+
+ let p=document.createElement('p');
+ p.textContent=n+' - '+r;
+
+ document.getElementById('liste').appendChild(p);
+
+ document.getElementById('nom').value='';
+ document.getElementById('region').value='';
 }
 </script>
+
 </body>
 </html>
