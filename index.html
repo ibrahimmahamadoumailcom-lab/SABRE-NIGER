@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SABRE NIGER 🇳🇪</title>
+<style>
+body{margin:0;background:#101820;color:white;font-family:Arial;text-align:center}
+header{background:#08783e;padding:25px;border-bottom:4px solid gold}
+h1{font-size:30px}
+nav{display:flex;flex-wrap:wrap;background:#24343c}
+button{padding:14px;border:0;background:#d9a526;color:#111;font-weight:bold}
+main{padding:15px}
+.card{background:#24343c;padding:20px;margin:15px 0;border-radius:12px}
+h2{color:gold}
+section{display:none}
+#accueil{display:block}
+input{padding:12px;width:90%;margin:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>🇳🇪 SABRE NIGER ⚔️</h1>
+<p>La fierté de la lutte traditionnelle nigérienne</p>
+</header>
+<nav>
+<button onclick="page('accueil')">Accueil</button>
+<button onclick="page('resultats')">Résultats</button>
+<button onclick="page('lutteurs')">Lutteurs</button>
+<button onclick="page('regions')">Régions</button>
+<button onclick="page('calendrier')">Calendrier</button>
+</nav>
+<main>
+<section id="accueil">
+<div class="card">
+<h2>Bienvenue sur SABRE NIGER</h2>
+<p>Retrouvez les actualités du Sabre national, les champions, les résultats et les compétitions.</p>
+</div>
+<div class="card">
+<h2>🏆 Notre patrimoine</h2>
+<p>Force • Courage • Tradition • Honneur</p>
+</div>
+</section>
+<section id="resultats">
+<div class="card">
+<h2>🏆 Résultats officiels</h2>
+<p>Les résultats seront publiés après confirmation officielle.</p>
+</div>
+</section>
+<section id="lutteurs">
+<div class="card">
+<h2>🤼 Les lutteurs</h2>
+<input id="nom" placeholder="Nom du lutteur">
+<input id="region" placeholder="Région">
+<button onclick="ajouter()">Ajouter</button>
+<div id="liste"></div>
+</div>
+</section>
+<section id="regions">
+<div class="card">
+<h2>📍 Régions du Niger</h2>
+<p>Agadez • Diffa • Dosso • Maradi</p>
+<p>Niamey • Tahoua • Tillabéri • Zinder</p>
+</div>
+</section>
+<section id="calendrier">
+<div class="card">
+<h2>📅 Calendrier</h2>
+<p>Les dates officielles des compétitions seront publiées ici.</p>
+</div>
+<div class="card">
+<h2>📺 Retransmissions</h2>
+<p>Liens officiels à ajouter.</p>
+</div>
+</section>
+</main>
+<footer>🇳🇪 SABRE NIGER © 2026</footer>
+<script>
+function page(id){
+document.querySelectorAll('main section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+function ajouter(){
+let n=document.getElementById('nom').value.trim();
+let r=document.getElementById('region').value.trim();
+if(!n||!r){alert('Remplissez les deux champs');return;}
+let p=document.createElement('p');
+p.textContent=n+' - '+r;
+document.getElementById('liste').appendChild(p);
+document.getElementById('nom').value='';
+document.getElementById('region').value='';
+}
+</script>
+</body>
+</html>
