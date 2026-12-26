@@ -5,73 +5,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SABRE NIGER 🇳🇪</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#101820;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
+ margin:0;background:#101820;color:white;
+ font-family:Arial,sans-serif;text-align:center
 }
 header{
- background:#08783e;
- padding:30px 12px;
- border-bottom:5px solid #e5ae24;
+ background:#08783e;padding:25px 10px;
+ border-bottom:5px solid #e5ae24
 }
-h1{font-size:30px;margin:10px}
-header p{font-size:17px}
+h1{font-size:29px;margin:10px}
+header p{font-size:16px}
 nav{
- display:flex;
- overflow-x:auto;
- background:#24343c;
- white-space:nowrap;
+ display:flex;flex-wrap:wrap;
+ justify-content:center;background:#24343c;
 }
 nav button{
- flex:0 0 auto;
- padding:17px 20px;
- border:0;
- background:#dda928;
- color:#111;
- font-weight:bold;
- font-size:15px;
+ padding:14px 13px;border:0;
+ background:#d9a526;color:#111;
+ font-weight:bold;font-size:14px;
+ margin:2px;border-radius:5px
 }
-nav button:active{background:white}
-main{padding:15px}
+main{padding:12px}
 section{display:none}
 #accueil{display:block}
 .card{
- background:#24343c;
- padding:22px 15px;
- margin:15px 0;
- border-radius:15px;
+ background:#24343c;padding:22px 15px;
+ margin:15px 0;border-radius:15px
 }
 h2{color:#ffcf27}
-input{
- width:95%;
- padding:13px;
- margin:8px;
- border-radius:7px;
- border:0;
-}
+p{line-height:1.5}
 .action{
- display:block;
- background:#08783e;
- color:white;
- text-decoration:none;
- padding:15px;
- margin:12px 0;
- border-radius:9px;
- font-weight:bold;
+ display:block;background:#08783e;color:white;
+ text-decoration:none;padding:15px;margin:12px 0;
+ border-radius:9px;font-weight:bold
 }
-.orange{background:#dfaa24;color:#111}
-iframe{
- width:100%;
- height:230px;
- border:0;
- border-radius:10px;
- background:#111;
+.orange{background:#d9a526;color:#111}
+input{
+ width:95%;padding:13px;margin:8px;
+ border-radius:7px;border:0
+}
+.action-button{
+ padding:13px;background:#d9a526;
+ border:0;border-radius:8px;font-weight:bold
 }
 footer{padding:25px}
 </style>
@@ -85,12 +62,13 @@ footer{padding:25px}
 </header>
 
 <nav>
-<button onclick="page('accueil')">Accueil</button>
-<button onclick="page('resultats')">Résultats</button>
-<button onclick="page('lutteurs')">Lutteurs</button>
-<button onclick="page('regions')">Régions</button>
-<button onclick="page('calendrier')">Calendrier</button>
-<button onclick="page('television')">📺 TV DIRECT</button>
+<button onclick="page('accueil')">🏠 Accueil</button>
+<button onclick="page('resultats')">🏆 Résultats</button>
+<button onclick="page('lutteurs')">🤼 Lutteurs</button>
+<button onclick="page('regions')">📍 Régions</button>
+<button onclick="page('calendrier')">📅 Calendrier</button>
+<button onclick="page('television')">📺 TV</button>
+<button onclick="page('football')">⚽ Football</button>
 </nav>
 
 <main>
@@ -99,9 +77,9 @@ footer{padding:25px}
 <div class="card">
 <h2>Bienvenue sur SABRE NIGER</h2>
 <p>Retrouvez les actualités du Sabre national, les champions, les résultats et les compétitions.</p>
-<a class="action" onclick="page('television')">📺 REGARDER LA TÉLÉVISION</a>
+<a class="action orange" onclick="page('television')">📺 REGARDER LA TÉLÉVISION</a>
+<a class="action" onclick="page('football')">⚽ ESPACE FOOTBALL</a>
 </div>
-
 <div class="card">
 <h2>🏆 Notre patrimoine</h2>
 <p>Force • Courage • Tradition • Honneur</p>
@@ -117,17 +95,17 @@ footer{padding:25px}
 
 <section id="lutteurs">
 <div class="card">
-<h2>🤼 Les lutteurs</h2>
+<h2>🤼 LES LUTTEURS</h2>
 <input id="nom" placeholder="Nom du lutteur">
 <input id="region" placeholder="Région">
-<button onclick="ajouter()">Ajouter un lutteur</button>
+<button class="action-button" onclick="ajouter()">AJOUTER</button>
 <div id="liste"></div>
 </div>
 </section>
 
 <section id="regions">
 <div class="card">
-<h2>📍 Régions du Niger</h2>
+<h2>📍 LES RÉGIONS DU NIGER</h2>
 <p>Agadez • Diffa • Dosso • Maradi</p>
 <p>Niamey • Tahoua • Tillabéri • Zinder</p>
 </div>
@@ -135,89 +113,110 @@ footer{padding:25px}
 
 <section id="calendrier">
 <div class="card">
-<h2>📅 Calendrier</h2>
+<h2>📅 CALENDRIER</h2>
 <p>Les dates officielles des compétitions seront publiées ici.</p>
 </div>
-
 <div class="card">
-<h2>📺 Retransmissions</h2>
-<p>Retrouvez les directs et les vidéos officielles.</p>
-<a class="action" onclick="page('television')">Voir les chaînes TV</a>
+<h2>📺 RETRANSMISSIONS</h2>
+<a class="action" onclick="page('television')">VOIR LES CHAÎNES TV</a>
 </div>
 </section>
 
 <section id="television">
-
 <div class="card">
 <h2>📺 SABRE NIGER TV</h2>
-<p>Bienvenue dans votre espace télévision !</p>
-<p>Regardez les chaînes officielles du Niger.</p>
+<p>Les chaînes et retransmissions officielles du Niger.</p>
 </div>
 
 <div class="card">
 <h2>🇳🇪 TÉLÉ SAHEL</h2>
-<p>Chaîne nationale en direct</p>
-<a class="action orange"
-href="https://rtn.ne/direct.php?chaine=telesahel"
-target="_blank">
-▶ REGARDER TÉLÉ SAHEL
+<p>Télévision nationale.</p>
+<a class="action orange" href="https://rtn.ne/" target="_blank">
+▶ OUVRIR RTN
 </a>
 </div>
 
 <div class="card">
 <h2>📡 TAL TV</h2>
-<p>Regardez TAL TV en direct.</p>
-<a class="action"
-href="https://rtn.ne/direct.php?chaine=taltv"
-target="_blank">
-▶ REGARDER TAL TV
+<p>Retrouvez les programmes de la RTN.</p>
+<a class="action" href="https://rtn.ne/" target="_blank">
+▶ VOIR RTN
 </a>
 </div>
 
 <div class="card">
 <h2>🤼 SABRE NATIONAL</h2>
-<p>Retrouvez les combats, les champions et les retransmissions.</p>
+<p>Combats et vidéos de lutte traditionnelle.</p>
 <a class="action orange"
-href="https://www.youtube.com/@RTN-Niger"
-target="_blank">
-▶ VOIR LES COMBATS
-</a>
+href="https://www.youtube.com/results?search_query=Sabre+National+Niger"
+target="_blank">▶ VOIR LES COMBATS</a>
 </div>
 
 <div class="card">
 <h2>📻 VOIX DU SAHEL</h2>
-<p>Écoutez la radio nationale.</p>
-<a class="action"
-href="https://rtn.ne/ecouter.php"
-target="_blank">
-▶ ÉCOUTER EN DIRECT
+<p>Radio nationale.</p>
+<a class="action" href="https://rtn.ne/" target="_blank">
+▶ ÉCOUTER / VISITER RTN
+</a>
+</div>
+</section>
+
+<section id="football">
+<div class="card">
+<h2>⚽ SABRE NIGER FOOTBALL</h2>
+<p>Le football africain et international sur ton téléphone.</p>
+</div>
+
+<div class="card">
+<h2>🏆 FIFA+</h2>
+<p>Matchs et compétitions gratuits selon les droits disponibles.</p>
+<a class="action orange"
+href="https://www.plus.fifa.com/" target="_blank">
+▶ REGARDER FIFA+
 </a>
 </div>
 
 <div class="card">
-<h2>📅 PROGRAMME TV</h2>
-<p>Consultez les programmes et les actualités de la RTN.</p>
+<h2>🌍 CAF TV</h2>
+<p>Football africain, vidéos et résumés officiels.</p>
 <a class="action"
-href="https://rtn.ne/"
-target="_blank">
-CONSULTER LE PROGRAMME
+href="https://www.youtube.com/@CAF_TV" target="_blank">
+▶ REGARDER CAF TV
 </a>
 </div>
 
+<div class="card">
+<h2>📺 CANAL+ SPORT</h2>
+<p>Accès aux offres sportives officielles.</p>
+<a class="action orange"
+href="https://www.canalplus-afrique.com/" target="_blank">
+▶ VOIR CANAL+
+</a>
+<p>Un abonnement est nécessaire pour les chaînes payantes.</p>
+</div>
+
+<div class="card">
+<h2>⚽ MATCHS GRATUITS</h2>
+<p>Rechercher les retransmissions officielles disponibles.</p>
+<a class="action"
+href="https://www.youtube.com/results?search_query=football+live+official"
+target="_blank">
+▶ CHERCHER LES MATCHS
+</a>
+</div>
 </section>
 
 </main>
 
 <footer>
 🇳🇪 SABRE NIGER © 2026
-<p>Force • Courage • Tradition</p>
+<p>Force • Courage • Tradition • Honneur</p>
 </footer>
 
 <script>
 function page(id){
  document.querySelectorAll('main section')
  .forEach(s=>s.style.display='none');
-
  document.getElementById(id).style.display='block';
  window.scrollTo(0,0);
 }
@@ -225,17 +224,13 @@ function page(id){
 function ajouter(){
  let n=document.getElementById('nom').value.trim();
  let r=document.getElementById('region').value.trim();
-
  if(!n||!r){
   alert('Remplissez les deux champs');
   return;
  }
-
  let p=document.createElement('p');
  p.textContent=n+' - '+r;
-
  document.getElementById('liste').appendChild(p);
-
  document.getElementById('nom').value='';
  document.getElementById('region').value='';
 }
